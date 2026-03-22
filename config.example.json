@@ -1,0 +1,82 @@
+{
+  "monitor": {
+    "interval": 300000,
+    "timeout": 10000,
+    "userAgent": "WatchClaw/1.0 (Website Monitor)"
+  },
+  "github": {
+    "token": "YOUR_GITHUB_TOKEN",
+    "interval": 60000,
+    "apiBaseUrl": "https://api.github.com"
+  },
+  "notifier": {
+    "enabled": true,
+    "wechat": {
+      "enabled": false,
+      "corpId": "YOUR_CORP_ID",
+      "agentId": "YOUR_AGENT_ID",
+      "secret": "YOUR_SECRET",
+      "toUser": "@all"
+    },
+    "email": {
+      "enabled": false,
+      "smtp": {
+        "host": "smtp.example.com",
+        "port": 587,
+        "secure": false,
+        "auth": {
+          "user": "your@email.com",
+          "pass": "your_password"
+        }
+      },
+      "from": "WatchClaw <watchclaw@example.com>",
+      "to": ["recipient@example.com"]
+    },
+    "webhook": {
+      "enabled": false,
+      "url": "https://your-webhook.com/notify",
+      "method": "POST",
+      "headers": {}
+    }
+  },
+  "targets": {
+    "websites": [
+      {
+        "id": "example-com",
+        "name": "Example Website",
+        "url": "https://example.com",
+        "selector": "body",
+        "checkInterval": 300000,
+        "enabled": true
+      }
+    ],
+    "github": [
+      {
+        "id": "repo-watch",
+        "name": "Repository Watch",
+        "owner": "octocat",
+        "repo": "Hello-World",
+        "watchType": "releases",
+        "checkInterval": 60000,
+        "enabled": true
+      }
+    ],
+    "apis": [
+      {
+        "id": "api-status",
+        "name": "API Status Check",
+        "url": "https://api.example.com/status",
+        "method": "GET",
+        "expectedStatus": 200,
+        "checkInterval": 120000,
+        "enabled": true
+      }
+    ]
+  },
+  "logging": {
+    "level": "info",
+    "file": "logs/watchclaw.log",
+    "maxSize": "10m",
+    "maxFiles": "5"
+  }
+}
